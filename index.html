@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StageConnect — Trouve ton stage à Kinshasa, même sans réseau. Offres vérifiées diffusées sur WhatsApp.">
+<title>StageConnect — Ton premier stage, sans réseau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="prog"></div>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="ld-logo">StageConnect</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#problem" onclick="closeMobile()">Le Problème</a>
+  <a href="#solution" onclick="closeMobile()">La Solution</a>
+  <a href="#how" onclick="closeMobile()">Comment ça marche</a>
+  <a href="#who" onclick="closeMobile()">Pour qui ?</a>
+  <a href="#stats" onclick="closeMobile()">Statistiques</a>
+  <a href="#cta" class="btn-gradient" onclick="closeMobile()" style="border-radius:12px">Commencer →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo"><img src="logo.png" alt="StageConnect" width="28" height="28" style="border-radius:6px"> Stage<span>Connect</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problème</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#how">Fonctionnement</a></li>
+    <li><a href="#who">Pour qui ?</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline" onclick="openModal('login')">Se connecter</button>
+    <button class="btn-gradient magnetic" onclick="openModal('register')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3 10-10 3 3-10 10z"/><path d="M9 7L6.5 4.5"/><path d="M17 15l2.5 2.5"/></svg> Commencer</button>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="aurora">
+    <div class="aurora-1"></div>
+    <div class="aurora-2"></div>
+    <div class="aurora-3"></div>
+  </div>
+  <div class="hero-grid"></div>
+  <canvas id="particles-hero"></canvas>
+
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> Disponible à Kinshasa dès maintenant</div>
+      <h1 class="hero-title">
+        Trouve ton stage à Kinshasa,<br>
+        <span class="grad-text">même sans réseau.</span>
+      </h1>
+      <p class="hero-sub">StageConnect centralise des offres de stage vérifiées et les diffuse directement là où les étudiants sont déjà : <strong style="color:var(--cyan)">WhatsApp</strong>.</p>
+      <div class="hero-btns">
+        <button class="btn-gradient magnetic ripple-btn" style="padding:.85rem 2rem;font-size:.95rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Découvrir les offres
+        </button>
+        <button class="btn-outline" style="padding:.85rem 2rem;font-size:.95rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Via WhatsApp
+        </button>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Offres vérifiées</span>
+        <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--cyan)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Diffusion WhatsApp</span>
+        <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> 100% gratuit</span>
+        <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Réponse en 24h</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Isometric Visual -->
+    <div class="hero-visual">
+      <div class="iso-wrap">
+        <div class="iso-card iso-main">
+          <div class="iso-bar">
+            <div class="iso-logo-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
+            <div>
+              <div class="iso-company">BRALIMA Kinshasa</div>
+              <div class="iso-sub">Stage • Marketing Digital • 3 mois</div>
+            </div>
+          </div>
+          <span class="iso-tag green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Vérifié StageConnect</span>
+          <span class="iso-tag blue" style="margin-left:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kinshasa</span>
+          <div class="iso-wa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span>Postuler directement via WhatsApp →</span>
+          </div>
+        </div>
+
+        <div class="iso-card iso-mini iso-mini-1">
+          <div class="mini-title"> Offres ce mois</div>
+          <div class="mini-row"><span>Marketing</span><span class="mini-val">12</span></div>
+          <div class="mini-row"><span>Informatique</span><span class="mini-val">18</span></div>
+          <div class="mini-row"><span>Finance</span><span class="mini-val">9</span></div>
+          <div class="mini-row"><span>Design</span><span class="mini-val">6</span></div>
+        </div>
+
+        <div class="iso-card iso-mini iso-mini-2">
+          <div class="mini-stat">+500</div>
+          <div class="mini-lbl">étudiants inscrits</div>
+          <div style="margin-top:.6rem;background:rgba(0,210,255,.12);border-radius:8px;padding:.4rem .6rem">
+            <div class="mini-lbl" style="margin-bottom:.2rem">Taux de succès</div>
+            <div class="mini-stat" style="font-size:1.1rem">87%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROBLEM
+     ============================================================ -->
+<section id="problem" class="sec">
+  <div class="sec-inner">
+    <div data-r="up">
+      <div class="eyebrow">Le Problème</div>
+      <h2 class="sec-title">Des milliers d'étudiants qualifiés,<br><span class="grad-text">bloqués par le réseau</span></h2>
+      <p class="sec-sub" style="margin-bottom:0">À Kinshasa, le meilleur CV ne suffit pas si tu n'as pas les bonnes relations. Voici pourquoi StageConnect existe.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card" data-r="up" style="transition-delay:.05s">
+        <div class="prob-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
+        <h3>Pas de réseau professionnel</h3>
+        <p>Des milliers d'étudiants finissent leur formation sans connaître une seule personne dans leur secteur cible.</p>
+      </div>
+      <div class="prob-card" data-r="up" style="transition-delay:.1s">
+        <div class="prob-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
+        <h3>Offres invisibles</h3>
+        <p>Les meilleures opportunités circulent en privé : bouche-à-oreille, groupes fermés, contacts familiaux. Inaccessibles.</p>
+      </div>
+      <div class="prob-card" data-r="up" style="transition-delay:.15s">
+        <div class="prob-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></div>
+        <h3>Plateformes non adaptées</h3>
+        <p>Indeed et Emploi.cd ciblent les profils expérimentés. L'étudiant débutant y est noyé et ignoré.</p>
+      </div>
+      <div class="prob-card" data-r="up" style="transition-delay:.2s">
+        <div class="prob-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Interface inadaptée</h3>
+        <p>Les étudiants vivent sur WhatsApp. Les plateformes existantes exigent PC, formulaires longs et profils détaillés.</p>
+      </div>
+      <div class="prob-card" data-r="up" style="transition-delay:.25s">
+        <div class="prob-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2 2 3-3 3 3 2-2 3 3V10a8 8 0 0 0-8-8z"/></svg></div>
+        <h3>Offres fantômes</h3>
+        <p>Annonces expirées, entreprises fictives, arnaques. Aucune vérification, aucun suivi, zéro confiance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOLUTION (TIMELINE)
+     ============================================================ -->
+<section id="solution" class="sec">
+  <div class="sec-inner">
+    <div class="sol-head" data-r="up">
+      <div class="eyebrow">La Solution</div>
+      <h2 class="sec-title">Du réseau professionnel à un<br><span class="grad-text">accès ouvert à tous</span></h2>
+      <p class="sec-sub">StageConnect vérifie chaque offre et la diffuse directement sur WhatsApp. Simple, rapide, humain.</p>
+    </div>
+    <div class="timeline-v">
+      <div class="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
+      <div class="tl-item" data-r="left">
+        <div class="tl-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/></svg></div>
+        <div class="tl-step">Étape 01</div>
+        <div class="tl-title">L'entreprise publie une offre</div>
+        <div class="tl-desc">Via le site web ou directement à l'équipe StageConnect — par WhatsApp ou email. Simple et rapide.</div>
+      </div>
+      <div class="tl-item" data-r="left" style="transition-delay:.1s">
+        <div class="tl-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="tl-step">Étape 02</div>
+        <div class="tl-title">Vérification par notre équipe</div>
+        <div class="tl-desc">Chaque offre est vérifiée avant publication. Pas d'arnaque, pas d'annonce fantôme, pas de surprise.</div>
+      </div>
+      <div class="tl-item" data-r="left" style="transition-delay:.2s">
+        <div class="tl-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div class="tl-step">Étape 03</div>
+        <div class="tl-title">Diffusion dans les groupes WhatsApp</div>
+        <div class="tl-desc">Format standardisé : durée, domaine, lieu, lien. Inspirant confiance dès la première lecture.</div>
+      </div>
+      <div class="tl-item" data-r="left" style="transition-delay:.3s">
+        <div class="tl-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="tl-step">Étape 04</div>
+        <div class="tl-title">Consultation des détails</div>
+        <div class="tl-desc">L'étudiant clique vers le site web pour lire les détails complets et confirmer le sérieux de l'offre.</div>
+      </div>
+      <div class="tl-item" data-r="left" style="transition-delay:.4s">
+        <div class="tl-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+        <div class="tl-step">Étape 05</div>
+        <div class="tl-title">Candidature & suivi humain</div>
+        <div class="tl-desc">Postule via WhatsApp Business — une conversation, pas un formulaire. Confirmation, statut, relance si besoin.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section id="how" class="sec">
+  <div class="sec-inner">
+    <div class="how-head" data-r="up">
+      <div class="eyebrow">Workflow</div>
+      <h2 class="sec-title">Comment ça marche,<br><span class="grad-text">concrètement</span></h2>
+    </div>
+    <div class="how-flow">
+      <div class="how-card" data-r="up" style="transition-delay:.05s">
+        <div class="how-num">01</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+        <h3>Entreprise publie</h3>
+        <p>Soumission d'offre rapide via le site ou WhatsApp en moins de 5 minutes.</p>
+      </div>
+      <div class="how-card" data-r="up" style="transition-delay:.1s">
+        <div class="how-num">02</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="m9 11 2 2 4-4"/></svg></div>
+        <h3>StageConnect vérifie</h3>
+        <p>Notre équipe valide chaque offre sous 24h. Qualité garantie.</p>
+      </div>
+      <div class="how-card" data-r="up" style="transition-delay:.15s">
+        <div class="how-num">03</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <h3>Diffusion WhatsApp</h3>
+        <p>L'offre est envoyée à nos groupes d'étudiants avec un format clair.</p>
+      </div>
+      <div class="how-card" data-r="up" style="transition-delay:.2s">
+        <div class="how-num">04</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Consultation du site</h3>
+        <p>L'étudiant lit les détails complets sur la plateforme.</p>
+      </div>
+      <div class="how-card" data-r="up" style="transition-delay:.25s">
+        <div class="how-num">05</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Candidature directe</h3>
+        <p>Une conversation WhatsApp simple — pas de formulaire, pas de CV formaté.</p>
+      </div>
+      <div class="how-card" data-r="up" style="transition-delay:.3s">
+        <div class="how-num">06</div>
+        <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Suivi personnalisé</h3>
+        <p>Statut de candidature, relances — aucun étudiant n'est laissé sans réponse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOR WHO
+     ============================================================ -->
+<section id="who" class="sec">
+  <div class="sec-inner">
+    <div data-r="up">
+      <div class="eyebrow">Pour qui ?</div>
+      <h2 class="sec-title">Une plateforme <span class="grad-text">pensée pour deux</span></h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card who-card-stu" data-r="left">
+        <div class="who-deco"></div>
+        <div style="margin-bottom:1rem"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg></div>
+        <div class="who-title">Étudiants & Jeunes diplômés</div>
+        <div class="who-sub">18-25 ans à Kinshasa, en quête d'une première expérience professionnelle sans réseau pour y accéder.</div>
+        <ul class="who-list">
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Accès gratuit et immédiat aux offres vérifiées</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Candidature via WhatsApp — sans formulaire</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Suivi de ta candidature en temps réel</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Zéro expérience requise pour commencer</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Offres 100% dédiées aux débutants</li>
+        </ul>
+      </div>
+      <div class="who-card who-card-ent" data-r="right">
+        <div class="who-deco"></div>
+        <div style="margin-bottom:1rem"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
+        <div class="who-title">Entreprises & PME locales</div>
+        <div class="who-sub">Recrutez des stagiaires motivés à Kinshasa, sans passer des semaines à trier des candidatures hors-cible.</div>
+        <ul class="who-list">
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Publication d'offre en moins de 5 minutes</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Candidatures pré-filtrées et pertinentes</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Modèle gratuit ou mise en avant payante</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Accès à +500 étudiants actifs</li>
+          <li class="who-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Commission uniquement si recrutement réussi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COMPARISON
+     ============================================================ -->
+<section id="compare" class="sec">
+  <div class="sec-inner">
+    <div class="cmp-head" data-r="up">
+      <div class="eyebrow">Comparatif</div>
+      <h2 class="sec-title">Ce qui rend StageConnect<br><span class="grad-text">vraiment différent</span></h2>
+    </div>
+    <div class="cmp-table">
+      <div class="cmp-header">
+        <div>Critère</div>
+        <div>Autres plateformes</div>
+        <div class="h-sc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> StageConnect</div>
+      </div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">100% dédié aux stages débutants</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Offres vérifiées avant diffusion</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Candidature via WhatsApp</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Suivi de candidature assuré</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Gratuit pour les étudiants</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Adapté au mobile / WhatsApp</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="cmp-row"><div class="cmp-cell cmp-feat">Zéro offres fantômes</div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="cmp-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROMISE
+     ============================================================ -->
+<section id="promise">
+  <div class="promise-glow"></div>
+  <div class="promise-inner">
+    <span class="promise-icon" data-r="zoom">💎</span>
+    <blockquote class="promise-quote" data-r="up">
+      <span class="line">Pas besoin de connaître quelqu'un.</span>
+      <span class="line">Pas besoin de payer.</span>
+      <span class="line">Juste des opportunités <span>vérifiées.</span></span>
+    </blockquote>
+    <p class="promise-sub" data-r="up" style="transition-delay:.15s">Un accès simple, vérifié, et humain à des opportunités réelles — pour chaque étudiant à Kinshasa, peu importe son réseau.</p>
+    <div data-r="up" style="transition-delay:.25s">
+      <button class="btn-gradient magnetic ripple-btn" style="padding:1rem 2.2rem;font-size:1rem">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3 10-10 3 3-10 10z"/><path d="M9 7L6.5 4.5"/><path d="M17 15l2.5 2.5"/></svg> Rejoindre StageConnect
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUSINESS MODEL
+     ============================================================ -->
+<section id="biz" class="sec">
+  <div class="sec-inner">
+    <div class="biz-head" data-r="up">
+      <div class="eyebrow">Modèle économique</div>
+      <h2 class="sec-title">Simple, <span class="grad-text">équitable & durable</span></h2>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-card biz-free" data-r="left">
+        <span class="biz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg></span>
+        <h3>Pour les étudiants</h3>
+        <div class="biz-price">0 $</div>
+        <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem">C'est non-négociable. L'accès au réseau ne doit pas coûter d'argent.</p>
+        <ul class="biz-list">
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Accès illimité aux offres</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Candidature via WhatsApp</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Suivi de candidature</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Alertes nouvelles offres</li>
+        </ul>
+        <button class="btn-gradient magnetic ripple-btn" style="width:100%;justify-content:center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> S'inscrire gratuitement
+        </button>
+      </div>
+      <div class="biz-card biz-paid" data-r="right">
+        <span class="biz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
+        <h3>Pour les entreprises</h3>
+        <div class="biz-price" style="background:var(--grad-h);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Flexible</div>
+        <p style="color:rgba(255,255,255,.65);font-size:.85rem;margin-bottom:1.2rem">Plusieurs options selon vos besoins et votre volume de recrutement.</p>
+        <ul class="biz-list">
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--cyan)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Mise en avant payante d'une offre</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--cyan)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Commission si recrutement réussi</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--cyan)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Tableau de bord entreprise</li>
+          <li class="biz-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--cyan)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Filtrage des candidatures</li>
+        </ul>
+        <button class="btn-gradient magnetic ripple-btn" style="width:100%;justify-content:center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg> Publier une offre
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISION
+     ============================================================ -->
+<section id="vision" class="sec">
+  <div class="sec-inner">
+    <div class="vision-head" data-r="up">
+      <div class="eyebrow">Vision</div>
+      <h2 class="sec-title">De Kinshasa au reste de l'<span class="grad-text">Afrique</span></h2>
+      <p class="sec-sub" style="margin:0 auto">Un pont de référence entre les étudiants africains et le monde professionnel — un pays à la fois.</p>
+    </div>
+    <div class="vision-track">
+      <div class="vis-step" data-r="up" style="transition-delay:.05s">
+        <div class="vis-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="vis-label">Aujourd'hui</div>
+        <div class="vis-desc">Lancement à Kinshasa</div>
+        <span class="vis-tag active"> En cours</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.1s">
+        <div class="vis-dot" style="background:linear-gradient(135deg,#3A7BD5,#00D2FF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
+        <div class="vis-label">Kinshasa</div>
+        <div class="vis-desc">500+ étudiants, 100+ entreprises</div>
+        <span class="vis-tag"> Q2 2025</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.15s">
+        <div class="vis-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+        <div class="vis-label">Demain</div>
+        <div class="vis-desc">Lubumbashi, Goma, Bukavu</div>
+        <span class="vis-tag"> Q4 2025</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.2s">
+        <div class="vis-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div class="vis-label">RDC</div>
+        <div class="vis-desc">Toutes les grandes villes congolaises</div>
+        <span class="vis-tag"> 2026</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.25s">
+        <div class="vis-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="vis-label">Afrique</div>
+        <div class="vis-desc">Brazzaville, Dakar, Abidjan…</div>
+        <span class="vis-tag"> 2027</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.3s">
+        <div class="vis-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg></div>
+        <div class="vis-label">Mentorat</div>
+        <div class="vis-desc">Formations courtes & coaching</div>
+        <span class="vis-tag"> 2027</span>
+      </div>
+      <div class="vis-step" data-r="up" style="transition-delay:.35s">
+        <div class="vis-dot" style="background:linear-gradient(135deg,#10B981,#00D2FF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="vis-label">Premier emploi</div>
+        <div class="vis-desc">Du stage à l'emploi durable</div>
+        <span class="vis-tag"> 2028</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section id="stats">
+  <div class="sec-inner">
+    <div class="stats-head" data-r="up">
+      <div class="eyebrow" style="color:var(--cyan)">Statistiques</div>
+      <h2 class="sec-title">Des chiffres qui<br><span class="grad-text">parlent d'eux-mêmes</span></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card" data-r="zoom">
+        <span class="stat-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="stat-num">+<span class="count" data-t="500">0</span></div>
+        <div class="stat-label">Étudiants accompagnés</div>
+      </div>
+      <div class="stat-card" data-r="zoom" style="transition-delay:.1s">
+        <span class="stat-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
+        <div class="stat-num">+<span class="count" data-t="100">0</span></div>
+        <div class="stat-label">Entreprises partenaires</div>
+      </div>
+      <div class="stat-card" data-r="zoom" style="transition-delay:.2s">
+        <span class="stat-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <div class="stat-num"><span class="count" data-t="100">0</span>%</div>
+        <div class="stat-label">Offres vérifiées</div>
+      </div>
+      <div class="stat-card" data-r="zoom" style="transition-delay:.3s">
+        <span class="stat-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <div class="stat-num"><span class="count" data-t="24">0</span>h</div>
+        <div class="stat-label">Délai moyen de traitement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq" class="sec">
+  <div class="sec-inner">
+    <div class="faq-head" data-r="up">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="sec-title">Questions <span class="grad-text">fréquentes</span></h2>
+    </div>
+    <div class="faq-list" data-r="up" style="transition-delay:.1s">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>StageConnect est-il vraiment gratuit pour les étudiants ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>Oui, à 100%. L'accès aux offres, les candidatures, le suivi — tout est gratuit pour les étudiants. C'est le cœur de notre promesse et ce ne sera jamais remis en question.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Comment les offres sont-elles vérifiées ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>Notre équipe contacte directement chaque entreprise, vérifie son existence légale et confirme que l'offre est réelle. Aucune offre n'est publiée sans validation humaine. Délai moyen : 24h.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Comment postuler à une offre ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>Tu consultes l'offre sur le site, tu cliques sur "Postuler via WhatsApp" et tu envoies un message à notre numéro WhatsApp Business. On te guide ensuite selon les exigences de l'entreprise.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Je n'ai aucune expérience. Puis-je quand même postuler ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>C'est exactement pour toi que StageConnect existe. 100% de nos offres sont dédiées aux stages pour débutants. Aucune expérience préalable n'est requise — juste ta motivation.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Comment une entreprise peut-elle publier une offre ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>Via le formulaire sur notre site ou directement sur WhatsApp. Notre équipe prend en charge la mise en forme et la diffusion après vérification. Comptez 24h maximum.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Dans quelles villes êtes-vous disponibles ?</span><div class="faq-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-body"><p>Actuellement à Kinshasa. L'expansion vers Lubumbashi, Goma et d'autres grandes villes congolaises est prévue pour fin 2025. Abonnez-vous pour être notifié dès le lancement dans votre ville.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section id="cta">
+  <div class="cta-glow1"></div>
+  <div class="cta-glow2"></div>
+  <div class="cta-inner">
+    <div class="eyebrow" style="background:rgba(0,210,255,.15);border-color:rgba(0,210,255,.3);color:var(--cyan)" data-r="up"> Prêt à décoller ?</div>
+    <h2 data-r="up" style="transition-delay:.1s">Prêt à trouver<br>ton premier stage ?</h2>
+    <p data-r="up" style="transition-delay:.2s">Rejoins des centaines d'étudiants à Kinshasa qui ont trouvé leur stage grâce à StageConnect. Gratuit, vérifié, humain.</p>
+    <div class="cta-btns" data-r="up" style="transition-delay:.3s">
+      <button class="btn-wa magnetic ripple-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Rejoindre sur WhatsApp
+      </button>
+      <button class="btn-gradient magnetic ripple-btn" style="padding:.85rem 2rem">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Voir les offres
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="fl"> Stage<span>Connect</span></span>
+      <p>La plateforme qui connecte les étudiants congolais aux opportunités de stage — sans réseau, sans frais.</p>
+      <div class="footer-soc">
+        <a href="#" class="soc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" class="soc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="soc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="soc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="#" class="soc-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Plateforme</h4>
+      <ul>
+        <li><a href="#problem">Le Problème</a></li>
+        <li><a href="#solution">La Solution</a></li>
+        <li><a href="#how">Fonctionnement</a></li>
+        <li><a href="#compare">Comparatif</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Pour vous</h4>
+      <ul>
+        <li><a href="#who">Étudiants</a></li>
+        <li><a href="#who">Entreprises</a></li>
+        <li><a href="#biz">Tarifs</a></li>
+        <li><a href="#vision">Vision</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Business</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 StageConnect — Kinshasa, RDC. Tous droits réservés.</p>
+    <span class="footer-tag"> Fait pour les étudiants</span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div id="wa-float">
+  <span class="wa-tip">Contactez-nous</span>
+  <a href="https://wa.me/243XXXXXXXXX" target="_blank" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================================
+     AUTH MODALS
+     ============================================================ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    
+    <!-- LOGIN FORM -->
+    <div class="modal-form" id="loginForm">
+      <h2 class="modal-title">Connexion</h2>
+      <p class="modal-sub">Accède à ton espace StageConnect</p>
+      
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continuer avec Google
+      </button>
+      
+      <div class="modal-divider"><span>ou</span></div>
+      
+      <div class="modal-field">
+        <label>Email</label>
+        <input type="email" placeholder="ton@email.com">
+      </div>
+      <div class="modal-field">
+        <label>Mot de passe</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      
+      <button class="btn-gradient modal-submit" style="text-align: center;">Se connecter</button>
+      
+      <p class="modal-switch">Pas encore inscrit ? <a onclick="switchModal('register')">Cr&eacute;er un compte</a></p>
+    </div>
+    
+    <!-- REGISTER FORM -->
+    <div class="modal-form" id="registerForm" style="display:none">
+      <h2 class="modal-title">Inscription</h2>
+      <p class="modal-sub">Rejoins StageConnect gratuitement</p>
+      
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        S'inscrire avec Google
+      </button>
+      
+      <div class="modal-divider"><span>ou</span></div>
+      
+      <div class="modal-field">
+        <label>Nom complet</label>
+        <input type="text" placeholder="Jean Mukendi">
+      </div>
+      <div class="modal-field">
+        <label>Email</label>
+        <input type="email" placeholder="ton@email.com">
+      </div>
+      <div class="modal-field">
+        <label>Mot de passe</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      
+      <button class="btn-gradient modal-submit" style="text-align: center;">Cr&eacute;er mon compte</button>
+      
+      <p class="modal-switch">D&eacute;j&agrave; inscrit ? <a onclick="switchModal('login')">Se connecter</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JS
+     ============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
